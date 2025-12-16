@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brototype Tamil – Video Suggestions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #ef4444;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Inter, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 640px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* 🔥 FIX DROPDOWN BACKGROUND */
+    select {
+      appearance: none;
+      background-color: var(--card);
+      color: var(--text);
+    }
+
+    select option {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    select option:hover {
+      background-color: var(--card);
+    }
+
+    button {
+      background: var(--primary);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      color: #22c55e;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Brototype Tamil – Video Suggestions</h1>
+  <p>Have a video idea? Submit it to help shape our next content</p>
+</header>
+
+<main>
+  <div class="card">
+    <form id="suggestionForm">
+
+      <label>Your Name *</label>
+      <input type="text" id="name" required />
+
+      <label>Mobile Number *</label>
+      <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required />
+
+      <label>City *</label>
+      <select id="city" required>
+        <option value="">Select your city</option>
+        <option>Chennai</option>
+        <option>Coimbatore</option>
+        <option>Madurai</option>
+        <option>Tiruchirappalli</option>
+        <option>Salem</option>
+        <option>Tirunelveli</option>
+        <option>Erode</option>
+        <option>Vellore</option>
+        <option>Thoothukudi</option>
+        <option>Dindigul</option>
+        <option>Thanjavur</option>
+        <option>Kanchipuram</option>
+        <option>Karur</option>
+        <option>Nagercoil</option>
+        <option>Namakkal</option>
+        <option>Hosur</option>
+        <option>Villupuram</option>
+        <option>Cuddalore</option>
+      </select>
+
+      <label>Video Topic Title *</label>
+      <input type="text" id="title" required />
+
+      <label>Category</label>
+      <select id="category">
+        <option>Web Development</option>
+        <option>Backend</option>
+        <option>Frontend</option>
+        <option>Java / DSA</option>
+        <option>Career / Placements</option>
+        <option>AI / Tools</option>
+        <option>Startup / Freelancing</option>
+      </select>
+
+      <label>Difficulty Level</label>
+      <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <label>Explain the Idea (Optional)</label>
+      <textarea id="description"></textarea>
+
+      <button type="submit">Submit Video Suggestion</button>
+
+      <div class="success" id="successMsg">
+        Thank you! Your suggestion has been submitted 🚀
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  Built for Brototype Tamil • HTML, CSS & JavaScript
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCf2_pXqNV1MBrDmXJ0zmjuGI_FaTtuk9Y",
+    authDomain: "brototype-video-suggestions.firebaseapp.com",
+    projectId: "brototype-video-suggestions",
+    storageBucket: "brototype-video-suggestions.appspot.com",
+    messagingSenderId: "1058411385332",
+    appId: "1:1058411385332:web:757cc5617a4698ea5f69a1"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  const form = document.getElementById("suggestionForm");
+  const successMsg = document.getElementById("successMsg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      name: document.getElementById("name").value.trim(),
+      mobile: document.getElementById("mobile").value.trim(),
+      city: document.getElementById("city").value,
+      title: document.getElementById("title").value.trim(),
+      category: document.getElementById("category").value,
+      level: document.getElementById("level").value,
+      description: document.getElementById("description").value.trim(),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    if (!data.name || !data.mobile || !data.city || !data.title) return;
+
+    try {
+      await db.collection("videoSuggestions").add(data);
+      form.reset();
+      successMsg.style.display = "block";
+      setTimeout(() => successMsg.style.display = "none", 3000);
+    } catch (err) {
+      console.error(err);
+      alert("Submission failed. Please try again.");
+    }
+  });
+</script>
+
+</body>
+</html>
